@@ -39,7 +39,14 @@ class Predictor(BasePredictor):
 
         # Parse video clips JSON
         try:
-            clips = json.loads(video_clips)
+            # Handle both string and already-parsed list inputs
+            if isinstance(video_clips, str):
+                clips = json.loads(video_clips)
+            elif isinstance(video_clips, list):
+                clips = video_clips
+            else:
+                raise ValueError("video_clips must be a JSON array or JSON string")
+
             if not isinstance(clips, list) or len(clips) == 0:
                 raise ValueError("video_clips must be a non-empty JSON array")
         except json.JSONDecodeError as e:
